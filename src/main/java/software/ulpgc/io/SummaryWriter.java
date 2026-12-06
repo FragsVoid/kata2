@@ -13,7 +13,7 @@ public class SummaryWriter {
         if (summary.isEmpty()) {
             out.println("No employees found");
         } else {
-            out.println("Empleados por departamento:");
+            out.println("Employees per department:");
             summary.forEach((department, count) -> out.println("  " + department + ": " + count));
         }
 
