@@ -10,6 +10,7 @@ bin/
 .kotlin
 *.jar
 summary.txt
+url_summary.txt
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
