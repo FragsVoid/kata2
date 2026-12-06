@@ -1,4 +1,4 @@
-package software.ulpgc.io;
+package software.ulpgc.summary;
 
 import software.ulpgc.model.Employee;
 

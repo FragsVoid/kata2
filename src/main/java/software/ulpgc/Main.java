@@ -1,6 +1,6 @@
 package software.ulpgc;
 
-import software.ulpgc.io.DepartmentCounter;
+import software.ulpgc.summary.DepartmentCounter;
 import software.ulpgc.io.EmployeeLoader;
 import software.ulpgc.io.SummaryWriter;
 import software.ulpgc.io.TsvEmployeeLoader;
