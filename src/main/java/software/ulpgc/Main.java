@@ -7,12 +7,17 @@ import software.ulpgc.io.TsvEmployeeLoader;
 import software.ulpgc.summary.DepartmentCounter;
 
 import java.io.*;
+import java.net.MalformedURLException;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 
 public class Main {
+
     private static final String DATASET_FILE = "src/main/resources/employees.tsv";
     private static final String DATASET_RESOURCE = "/employees.tsv";
     private static final String OUTPUT_FILE = "summary.txt";
+    private static final String DATASET_URL = "https://raw.githubusercontent.com/sachin365123/CSV-files-for-Data-Science-and-Machine-Learning/refs/heads/main/Employee%20Dataset%20-%20TSV.txt";
+    private static final String OUTPUT_FILE_URL = "url_summary.txt";
 
     private static final EmployeeLoader loader = new TsvEmployeeLoader();
     private static final DepartmentCounter counter = new DepartmentCounter();
@@ -52,6 +57,18 @@ public class Main {
         } catch (IOException | InvalidRowException e) {
             System.err.println("Error writing summary: " + e.getMessage());
         }
+
+        System.out.println("Input: URL. Output: file");
+        try (InputStream inputStream = URI.create(DATASET_URL).toURL().openStream();
+             OutputStream outputStream = new FileOutputStream(OUTPUT_FILE_URL)) {
+
+            process(inputStream, outputStream);
+            System.out.println("Summary written to " + OUTPUT_FILE_URL);
+
+        } catch (IOException | InvalidRowException e) {
+            System.err.println("Error reading URL: " + e.getMessage());
+        }
+
     }
 
     private static void process(InputStream input, OutputStream output) throws IOException {
