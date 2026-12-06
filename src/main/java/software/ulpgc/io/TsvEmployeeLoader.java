@@ -30,12 +30,16 @@ public class TsvEmployeeLoader implements EmployeeLoader {
     private Employee toEmployee(String line, int lineNumber) {
         String[] fields = line.split(SEPARATOR, -1);
 
-        return new Employee(
-                fields[0],
-                Integer.parseInt(fields[1].trim()),
-                fields[3],
-                Gender.getGender(fields[5]),
-                Integer.parseInt(fields[7].trim())
-        );
+        try {
+            return new Employee(
+                    fields[0],
+                    Integer.parseInt(fields[1].trim()),
+                    fields[3],
+                    Gender.getGender(fields[5]),
+                    Integer.parseInt(fields[7].trim())
+            );
+        } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+            throw new InvalidRowException(lineNumber, line);
+        }
     }
 }
